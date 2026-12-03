@@ -12,6 +12,10 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 | "This is wrong" reports | Pre-filled Google Form → Google Sheet | Rough (~100 m) location only if the reporter ticks a box |
 | Analytics | Vercel Web Analytics, page views only | Handoff rate and detection accuracy can't be measured until tap events are added |
 | Naming | **ParkKhoj** in anything users see; **park-khoj** for repo, package, folder | |
+| Meter data | Snapshot of City of Vancouver open data, built by a script and refreshed by a weekly GitHub Action. Stored in `public/data/meters.geojson` and loaded at runtime | No live calls to the City; the user's location never leaves the browser |
+| Lot data | OpenStreetMap import (paid, operator-tagged or app-tagged lots; private and customer-only lots dropped) | OSM check (Dec 2026): ~2,272 parking features, 114 with an operator, only ~14 lots with app tags. Good for outlines, weak for apps |
+| Lot apps: order of trust | 1. Hand-checked override (with date checked) → 2. OSM `payment:*` tags → 3. Operator defaults (`operators.json`) → 4. Operator name only + report link | The screen shows where the answer came from, e.g. "checked Dec 2026" or "based on the operator" |
+| OSM credit | Show "© OpenStreetMap contributors" in the app | Required by OSM's licence (ODbL) |
 
 ## Steps
 
@@ -22,27 +26,30 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [x] Placeholder home page
 - [x] Build, typecheck, lint and tests pass
 
-### 2. Meter data
-- [ ] Script that downloads City of Vancouver parking meter open data
-- [ ] Keep only location + pay code / zone; write `meters.geojson`
+### 2. Data scripts
+- [ ] Shared types for providers, operators, lots, meters and match results (`src/lib/types.ts`)
+- [ ] `scripts/build-meters.mjs`: download City of Vancouver parking meter open data, keep only location + pay code / zone, write `public/data/meters.geojson`
 - [ ] Answer PRD open question: does the data include the 5-digit pay code?
-- [ ] Script can be rerun when the city updates its data
+- [ ] `scripts/build-lots.mjs`: import OSM parking lots for Vancouver, BC (Wikidata Q24639) into `src/data/lots.osm.geojson`, keeping outline, operator, lot number (`ref`) and `payment:*` tags
+- [ ] Both scripts can be rerun when the source data changes
 
 ### 3. Matching logic and tests
 - [ ] One function: location + accuracy → lot match, meter match (≤30 m) or fallback (nearest 5 spots)
-- [ ] Apply the accuracy rules above
-- [ ] Tests: inside a lot, near a meter, lot next to meters, far from everything
+- [ ] Apply the accuracy rules and the lot-apps order of trust above
+- [ ] Tests: inside a lot, near a meter, lot next to meters, far from everything, accuracy edges, override > OSM > operator
 
 ### 4. Data files
 - [ ] `providers.json`: app name, web checkout link, app link, App Store / Google Play links
-- [ ] `lots.geojson`: 3 starter lots (Stanley Park, Spanish Banks, Queen Elizabeth Park) with operator, accepted apps, zone code, date checked
-- [ ] Remaining 20–30 lots, mapped from signs
+- [ ] `operators.json`: operator → default apps (EasyPark, Impark, Indigo, Platinum…)
+- [ ] `lots-overrides.json`: 3 starter lots (Stanley Park, Spanish Banks, Queen Elizabeth Park) drafted from public info, marked unverified, with operator, accepted apps, zone code, date checked
+- [ ] More hand-checked lots over time, starting with EasyPark park and beach lots
 
 ### 5. Screens
 - [ ] Finding you: location permission + accuracy shown
 - [ ] Results: card per app with name, zone code, buttons (web checkout / open app / get app); show the provider's real domain before leaving
 - [ ] Fallback: nearest spots + "Not mapped yet" note
 - [ ] Report link to the Google Form
+- [ ] OSM credit line
 
 ### 6. Launch
 - [ ] Deploy to Vercel, enable Web Analytics
@@ -51,8 +58,9 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 
 ### 7. Upkeep
 - [ ] Weekly GitHub Action that checks every provider link
+- [ ] Same Action reruns the meter and lot scripts and commits any changes
 
 ## Needed from the owner
-- [ ] **Before step 4:** lot outlines, operators and accepted apps, checked against signs
+- [ ] **After step 4:** check the 3 draft lots and the operator defaults against real signs, and confirm whether an EasyPark lot's OSM `ref` is the lot number you type into the apps
 - [ ] **Before step 5:** create the Google Form
 - [ ] **Before step 6:** buy domains (parkkhoj.ca, parkkhoj.com), connect to Vercel; search CIPO for "ParkKhoj"

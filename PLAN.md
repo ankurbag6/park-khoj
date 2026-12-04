@@ -43,9 +43,10 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [x] `src/lib/match.ts` + test: location + accuracy → lot match, meter match (≤30 m) or none, plus the "pick your spot" list as decided above (spots within 1 km only). Tests: inside a lot, near a meter, lot next to meters, unknown lot next to a meter (meter wins), far from everything, accuracy edges at 50 and 150 m
 
 ### 4. Data files
-- [ ] `providers.json`: app name, web checkout link, app link, App Store / Google Play links
-- [ ] `operators.json`: operator → default apps (City of Vancouver, EasyPark, Impark, Indigo, Platinum…)
-- [ ] `vancouver/lots-overrides.json`: 3 starter lots (Stanley Park, Spanish Banks, Queen Elizabeth Park) drafted from public info, marked unverified, with operator, accepted apps, zone code, date checked
+- [x] `providers.json` + test: 8 apps with name, domain (each checked to load) and home page; `osmKey` for the 5 apps tagged in OSM. App Store / Google Play links, app links and zone checkout links still to add
+- [x] `operators.json` + test: City of Vancouver, EasyPark, Impark, Indigo, Platinum Parking, UBC Parking. Defaults taken from OSM tags where possible; Indigo, Platinum and UBC are guesses or unknown
+- [x] `vancouver/lots-overrides.json` + test: 3 starter lots (Spanish Banks Central, Third Beach in Stanley Park, Queen Elizabeth Park), linked to their OSM lots, drafted from public info as PayByPhone, `verified: false`. No zone codes or date checked yet: each has a note saying what to check on the sign
+- [ ] Store links (App Store / Google Play) for each provider, before step 5's buttons
 - [ ] More hand-checked lots over time, starting with EasyPark park and beach lots
 
 ### 5. Screens
@@ -65,6 +66,6 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [ ] Same Action reruns the meter and lot scripts for every city in `cities.json` and commits any changes
 
 ## Needed from the owner
-- [ ] **After step 4:** check the 3 draft lots and the operator defaults against real signs, and confirm whether an EasyPark lot's OSM `ref` is the lot number you type into the apps
+- [ ] **After step 4:** check the 3 draft lots (apps, location number per app) and the operator defaults (especially Indigo, Platinum, UBC) against real signs, and confirm whether an EasyPark lot's OSM `ref` is the lot number you type into the apps
 - [ ] **Before step 5:** create the Google Form
 - [ ] **Before step 6:** buy domains (parkkhoj.ca, parkkhoj.com), connect to Vercel; search CIPO for "ParkKhoj"

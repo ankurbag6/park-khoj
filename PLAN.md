@@ -18,7 +18,7 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 | Lot data | OpenStreetMap import (paid, operator-tagged or app-tagged lots; private and customer-only lots dropped) | OSM check (Dec 2026): ~2,272 parking features, 114 with an operator, only ~14 lots with app tags. Good for outlines, weak for apps |
 | Lot apps: order of trust | 1. Hand-checked override (with date checked) → 2. OSM `payment:*` tags → 3. Operator defaults (`operators.json`) → 4. Operator name only + report link | The screen shows where the answer came from, e.g. "checked Dec 2026" or "based on the operator" |
 | Data credits | Show "© OpenStreetMap contributors" and the city's own credit line from `cities.json` (Vancouver: "Contains information licensed under the Open Government Licence – Vancouver") in the app | Required by the OSM (ODbL) and City data licences |
-| "Pick your spot" list | Nearest meter as one entry (with its pay code) plus the nearest lots, 5 entries in total | Stops the list filling up with meters on one block downtown, where neighbouring meters share one pay code |
+| "Pick your spot" list | Nearest meter as one entry (with its pay code) plus the nearest lots with known apps, 5 entries in total, within 1 km | Stops the list filling up with meters on one block downtown, where neighbouring meters share one pay code. Lots with unknown apps are left out of the list (they still match when you're inside one), because rows of "Parking lot / apps not known" don't help anyone pick an app |
 
 ## Steps
 

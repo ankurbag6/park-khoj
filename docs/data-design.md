@@ -312,7 +312,7 @@ The accuracy level decides what the screen shows:
 | `fuzzy` (50–150 m) | The match as a best guess, plus "Not sure? Pick your spot" |
 | `poor` (>150 m) or location denied | The "pick your spot" list only |
 
-**`nearby` list:** the nearest meter as one entry (with its pay code), plus the nearest lots, 5 entries in total. This stops the list from filling up with meters on one block downtown, where neighbouring meters share one pay code anyway. Only spots within 1 km are listed, so someone outside the city gets an empty list ("Not mapped yet") instead of lots 20 km away. A lot's distance is 0 when inside it, otherwise the distance to its nearest corner.
+**`nearby` list:** the nearest meter as one entry (with its pay code), plus the nearest lots with known apps, 5 entries in total. Lots with unknown apps are left out of the list; they still match when you're inside one. This stops the list from filling up with meters on one block downtown, where neighbouring meters share one pay code anyway. Only spots within 1 km are listed, so someone outside the city gets an empty list ("Not mapped yet") instead of lots 20 km away. A lot's distance is 0 when inside it, otherwise the distance to its nearest corner.
 
 ## 8. Attribution
 

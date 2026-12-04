@@ -5,7 +5,7 @@
  * Match order: inside a lot with known apps → meter within 30 m → inside a lot with
  * unknown apps → none. Most OSM lots have no app info, so a known meter beats an unknown lot.
  * The "pick your spot" list is always worked out: nearest meter as one entry, plus the
- * nearest lots, 5 in total, within 1 km.
+ * nearest lots with known apps, 5 in total, within 1 km.
  */
 import { booleanPointInPolygon } from "@turf/boolean-point-in-polygon";
 import { distance } from "@turf/distance";
@@ -108,7 +108,9 @@ function nearbySpots(
       apps: meterAppsFor(meter.meter, data),
     });
   }
+  // Lots with unknown apps still match when you're inside one, but don't help in a list.
   const lots = data.lots
+    .filter((lot) => lot.apps.length > 0)
     .map((lot) => ({ lot, d: distanceToLot(position, lot) }))
     .filter(({ d }) => d <= NEARBY_MAX_M)
     .sort((a, b) => a.d - b.d)

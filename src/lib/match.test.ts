@@ -145,6 +145,13 @@ describe("lookup: pick your spot list", () => {
     expect(nearby.every((s) => s.kind === "lot")).toBe(true);
   });
 
+  it("leaves out lots with unknown apps, even when they are nearest", () => {
+    const unknown = lot("osm:way/unknown", box(0, 0), "unknown");
+    const { nearby } = lookup(at(2, 2), 10, data([unknown, ...lots], []));
+    expect(nearby.map((s) => s.id)).not.toContain("osm:way/unknown");
+    expect(nearby).toHaveLength(5);
+  });
+
   it("gives distance 0 for the lot you're standing in", () => {
     const { nearby } = lookup(at(12, 2), 10, data(lots, []));
     expect(nearby[0]).toMatchObject({ id: "osm:way/10", distanceM: 0 });

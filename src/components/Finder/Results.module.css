@@ -1,0 +1,14 @@
+.accuracy {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.listTitle {
+  font-size: 1.125rem;
+}

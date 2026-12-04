@@ -7,7 +7,7 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 | Topic | Decision | Note |
 |---|---|---|
 | Stack | Next.js (normal mode, not static export), React, TypeScript, CSS Modules, Turf.js, Vercel | Server features stay available for V2+ |
-| Match order | Lots → street meters → fallback list | Differs from PRD; lots sit near meters, and the outline is more specific |
+| Match order | Lots → street meters → fallback list. A lot with unknown apps only wins when no meter is within 30 m | Differs from PRD; lots sit near meters, and the outline is more specific. Most OSM lots have no app info, so a known meter beats an unknown lot |
 | Location accuracy | ≤50 m: show match · 50–150 m: match + "Pick your spot" list · >150 m or denied: list only | Starting guesses, tune with real use |
 | "This is wrong" reports | Pre-filled Google Form → Google Sheet | Rough (~100 m) location only if the reporter ticks a box |
 | Analytics | Vercel Web Analytics, page views only | Handoff rate and detection accuracy can't be measured until tap events are added |
@@ -39,9 +39,8 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [x] Both scripts can be rerun when the source data changes (sorted output, one feature per line, so Git diffs show only real changes)
 
 ### 3. Matching logic and tests
-- [ ] One function: location + accuracy → lot match, meter match (≤30 m) or fallback ("pick your spot" list as decided above)
-- [ ] Apply the accuracy rules and the lot-apps order of trust above
-- [ ] Tests: inside a lot, near a meter, lot next to meters, far from everything, accuracy edges, override > OSM > operator
+- [ ] `src/lib/lots.ts` + test: merge OSM lots, overrides and operator defaults by the order of trust above. Tests: override > OSM > operator, operator aliases, overrides with no OSM lot, unknown operators
+- [ ] `src/lib/match.ts` + test: location + accuracy → lot match, meter match (≤30 m) or none, plus the "pick your spot" list as decided above. Tests: inside a lot, near a meter, lot next to meters, unknown lot next to a meter (meter wins), far from everything, accuracy edges at 50 and 150 m
 
 ### 4. Data files
 - [ ] `providers.json`: app name, web checkout link, app link, App Store / Google Play links

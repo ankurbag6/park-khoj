@@ -49,12 +49,13 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [ ] Store links (App Store / Google Play) for each provider, before step 5's buttons
 - [ ] More hand-checked lots over time, starting with EasyPark park and beach lots
 
-### 5. Screens
-- [ ] Finding you: location permission + accuracy shown
-- [ ] Results: card per app with name, zone code, buttons (web checkout / open app / get app); show the provider's real domain before leaving
-- [ ] Fallback: nearest spots + "Not mapped yet" note
-- [ ] Report link to the Google Form
-- [ ] Data credit lines (OSM, plus the city's line from `cities.json`)
+### 5. Screens — ✅ done (report link waits for the Google Form)
+- [x] Finding you: location permission + accuracy shown; problem messages + "Try again"
+- [x] Results: card per app with name, zone code, buttons (web checkout / open app / get app); show the provider's real domain before leaving
+- [x] Fallback: nearest spots + "Not mapped yet" note
+- [x] Report link to the Google Form (hidden until the real form is set in `src/lib/report.ts`)
+- [x] Data credit lines (OSM, plus the city's line from `cities.json`)
+- [x] Checked by the owner in Chrome with DevTools location overrides (Dec 2026). Code lives in `src/components/Finder/`
 
 ### 6. Launch
 - [ ] Deploy to Vercel, enable Web Analytics

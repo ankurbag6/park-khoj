@@ -1,0 +1,23 @@
+{
+  "vancouver": {
+    "name": "Vancouver",
+    "region": "BC, Canada",
+    "bounds": [-123.3, 49.19, -123.0, 49.32],
+    "osm": {
+      "wikidata": "Q24639"
+    },
+    "meters": {
+      "url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parking-meters/exports/json?select=meter_id,mobile_payment_number,service_status,geo_point_2d",
+      "fields": {
+        "id": "meter_id",
+        "code": "mobile_payment_number",
+        "status": "service_status",
+        "point": "geo_point_2d"
+      },
+      "keepStatuses": ["In Service", "Out of Service"],
+      "codeLength": 5,
+      "operator": "city-of-vancouver",
+      "credit": "Contains information licensed under the Open Government Licence – Vancouver"
+    }
+  }
+}

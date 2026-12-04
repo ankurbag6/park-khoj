@@ -43,12 +43,13 @@ ParkKhoj is a web app that shows which parking app works where the user is stand
 - **"Pick your spot" list:** nearest meter as one entry, plus the nearest lots, 5 in total.
 - **No backend in V1.** Data ships as static files built by scripts in `scripts/`. No live calls to the City, OSM or providers from the browser. The user's location never leaves the browser, except a ~100 m rounded location in a report when the user opts in.
 - **Analytics:** Vercel page views only. Don't add Plausible, custom events or other trackers unless the owner asks.
-- **Data sources:** City of Vancouver open data and OpenStreetMap only. Don't add Google Places or commercial parking APIs (Parkopedia, SpotHero, ParkMobile partner APIs).
-- **Credits:** keep "© OpenStreetMap contributors" and "Contains information licensed under the Open Government Licence – Vancouver" visible in the app.
+- **Cities:** keep code city-agnostic. Anything city-specific (URLs, field names, map box, Wikidata id, credit line) goes in `src/data/cities.json`, never in code. V1 ships Vancouver only.
+- **Data sources:** city open data and OpenStreetMap only. Don't add Google Places or commercial parking APIs (Parkopedia, SpotHero, ParkMobile partner APIs).
+- **Credits:** keep "© OpenStreetMap contributors" and the city's credit line from `cities.json` visible in the app.
 - **Provider links:** only add a deep link or zone-specific checkout link after confirming it works on the provider's site. Show the provider's real domain before the user leaves ParkKhoj.
 
 ### Data gotchas
 
 - In Overpass queries, `area["name"="Vancouver"]` matches Vancouver, Washington. Select Vancouver, BC by Wikidata `Q24639` or a map box.
 - Overpass servers often time out. Retry with backoff and fall back to mirrors.
-- `src/data/lots.osm.geojson` and `public/data/meters.geojson` are generated. Don't edit them by hand; fix the script or add an entry to `lots-overrides.json`.
+- `src/data/<city>/lots.osm.geojson` and `public/data/<city>/meters.geojson` are generated. Don't edit them by hand; fix the script, change `src/data/cities.json`, or add an entry to `src/data/<city>/lots-overrides.json`.

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "spanish-banks-central",
+    "osmId": "way/116785511",
+    "name": "Spanish Banks Central",
+    "apps": [{ "app": "paybyphone" }],
+    "verified": false,
+    "note": "Draft from public info: Park Board beach lot, believed to take PayByPhone. Check the sign for the apps and the location number in each app"
+  },
+  {
+    "id": "third-beach-stanley-park",
+    "osmId": "way/88285289",
+    "name": "Third Beach, Stanley Park",
+    "apps": [{ "app": "paybyphone" }],
+    "verified": false,
+    "note": "Draft from public info: Park Board lot in Stanley Park, believed to take PayByPhone. Check the sign for the apps and the location number in each app"
+  },
+  {
+    "id": "queen-elizabeth-park",
+    "osmId": "way/37393616",
+    "name": "Queen Elizabeth Park",
+    "apps": [{ "app": "paybyphone" }],
+    "verified": false,
+    "note": "Draft from public info: Park Board lot near the Bloedel Conservatory, believed to take PayByPhone. Check the sign for the apps and the location number in each app"
+  }
+]

@@ -244,7 +244,7 @@ The accuracy level decides what the screen shows:
 | `fuzzy` (50–150 m) | The match as a best guess, plus "Not sure? Pick your spot" |
 | `poor` (>150 m) or location denied | The "pick your spot" list only |
 
-**`nearby` list (proposed, to confirm):** the nearest meter as one entry (with its pay code), plus the nearest lots, 5 entries in total. This stops the list from filling up with meters on one block downtown.
+**`nearby` list:** the nearest meter as one entry (with its pay code), plus the nearest lots, 5 entries in total. This stops the list from filling up with meters on one block downtown.
 
 ## 8. Attribution
 
@@ -255,6 +255,5 @@ Both lines appear in the screen footer:
 
 ## 9. Open questions
 
-- **`nearby` list:** confirm the proposal in section 7.
 - **`appUrl` and `webUrlWithZone`:** left empty until each provider's links are confirmed. Until then, buttons open the app store page or the plain checkout page.
 - **EasyPark lot numbers:** check whether an EasyPark lot's OSM `ref` matches the location number used in the apps.

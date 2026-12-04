@@ -1,0 +1,8 @@
+[
+  { "id": "city-of-vancouver", "name": "City of Vancouver", "aliases": [], "defaultApps": ["paybyphone", "hotspot"] },
+  { "id": "easypark", "name": "EasyPark", "aliases": ["Easy Park", "EasyPark?"], "defaultApps": ["zipby", "honk", "parkmobile", "paybyphone"] },
+  { "id": "impark", "name": "Impark", "aliases": ["Imperial Parking"], "defaultApps": ["hangtag"] },
+  { "id": "indigo", "name": "Indigo", "aliases": ["Indigo Park", "Indigo Parking"], "defaultApps": ["indigo-neo"] },
+  { "id": "platinum-parking", "name": "Platinum Parking", "aliases": ["Platinum"], "defaultApps": ["honk", "hangtag"] },
+  { "id": "ubc-parking", "name": "UBC Parking", "aliases": [], "defaultApps": [] }
+]

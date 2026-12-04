@@ -35,8 +35,8 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [x] City settings in `src/data/cities.json`, with a test
 - [x] `scripts/build-meters.mjs <city>`: download the city's parking meter open data, keep id, position and pay code, write `public/data/<city>/meters.geojson`. Vancouver: 3,486 meters kept, 46 KB compressed
 - [x] Answer PRD open question: does the data include the 5-digit pay code? **Yes:** every meter has `mobile_payment_number` (3,521 meters, Nov 2026). One code covers a block
-- [ ] `scripts/build-lots.mjs <city>`: import OSM parking lots for the city (Wikidata id from `cities.json`) into `src/data/<city>/lots.osm.geojson`, keeping outline, operator, lot number (`ref`) and `payment:*` tags
-- [ ] Both scripts can be rerun when the source data changes
+- [x] `scripts/build-lots.mjs <city>`: import OSM parking lots for the city (Wikidata id from `cities.json`) into `src/data/<city>/lots.osm.geojson`, keeping outline, operator, lot number (`ref`) and `payment:*` tags. Vancouver (Dec 2026): 214 lots kept of 3,160 (59 with an operator, 20 with app tags, 42 with a lot number), 24 KB compressed. Spanish Banks Central and Third Beach are in, with no operator. If the city-boundary query fails on every server, the script falls back to the map box, which also picks up UBC and some lots just outside the city
+- [x] Both scripts can be rerun when the source data changes (sorted output, one feature per line, so Git diffs show only real changes)
 
 ### 3. Matching logic and tests
 - [ ] One function: location + accuracy → lot match, meter match (≤30 m) or fallback ("pick your spot" list as decided above)

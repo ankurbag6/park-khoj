@@ -37,7 +37,7 @@ ParkKhoj is a web app that shows which parking app works where the user is stand
 ### Product rules
 
 - **Naming:** "ParkKhoj" in anything users see. "park-khoj" for the repo, package and folders. Never show "Park-Khoj".
-- **Match order:** lots (inside the outline) → street meters (within 30 m) → "pick your spot" list. This differs from the PRD on purpose: beach and park lots sit near city meters. Don't change it back.
+- **Match order:** lots (inside the outline) → street meters (within 30 m) → "pick your spot" list. A lot with unknown apps only wins when no meter is within 30 m. This differs from the PRD on purpose: beach and park lots sit near city meters. Don't change it back.
 - **Lot apps, order of trust:** hand-checked override → OSM `payment:*` tags → operator defaults → operator name only. Show the user where the answer came from.
 - **Accuracy:** ≤50 m show the match; 50–150 m show the match plus "pick your spot"; >150 m or denied, list only.
 - **"Pick your spot" list:** nearest meter as one entry, plus the nearest lots, 5 in total.

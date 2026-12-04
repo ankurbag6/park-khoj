@@ -145,14 +145,15 @@ Written by `scripts/build-lots.mjs <city>`. Do not edit by hand; the next run ov
     "operator": "EasyPark",
     "ref": "106",
     "fee": "yes",
-    "apps": ["honk", "zipby"]
+    "apps": ["honkmobile", "zipby"]
   }
 }
 ```
 
-- The script keeps lots that are paid, or have an operator, or have app tags. It drops `access=private` and `access=customers`.
+- The script keeps lots that are paid, or have an operator, or have app tags. It drops private, customer-only, permit-only and free lots, and on-street parking (`street_side`, `lane`…), which the city's meters already cover.
+- It asks OSM for lots inside the city boundary (Wikidata id). If every server fails, it falls back to the map box from `cities.json`, which can include lots just outside the city.
 - `operator` is the raw OSM text. It is matched to `operators.json` at load time, not in the script.
-- `apps` is converted from `payment:<osmKey>=yes` tags into provider ids. Card and cash tags are ignored.
+- `apps` holds the raw OSM names from `payment:<name>=yes` tags (e.g. `honkmobile`). Card and cash tags are ignored. `src/lib/lots.ts` converts them to provider ids at load time using each provider's `osmKey`; names no provider claims are dropped.
 
 ### `src/data/<city>/lots-overrides.json`
 
@@ -294,11 +295,14 @@ The merge is a plain function, so it is covered by unit tests.
 
 ## 7. Matching
 
-`match(position, accuracyM, lots, meters)` returns a `Lookup`:
+`lookup(position, accuracyM, data)` in `src/lib/match.ts` returns a `Lookup`:
 
-1. **Lots first:** is the position inside a lot's outline?
+1. **Lots first:** is the position inside a lot's outline whose apps are known (source `checked`, `osm` or `operator`)? If it's inside several, the most trusted wins.
 2. **Then meters:** is the nearest meter within 30 m? If so, use the apps of the city's meter operator (`meters.operator` in `cities.json`), with the meter's pay code as the zone.
-3. **Otherwise:** `match.kind = "none"`.
+3. **Then unknown lots:** inside a lot whose apps are unknown? Show it with its name and the report link. A known meter beats an unknown lot because most OSM lots have no app info.
+4. **Otherwise:** `match.kind = "none"`.
+
+When location is denied (no position), the result is `poor`, no match and an empty list.
 
 The accuracy level decides what the screen shows:
 
@@ -308,7 +312,7 @@ The accuracy level decides what the screen shows:
 | `fuzzy` (50–150 m) | The match as a best guess, plus "Not sure? Pick your spot" |
 | `poor` (>150 m) or location denied | The "pick your spot" list only |
 
-**`nearby` list:** the nearest meter as one entry (with its pay code), plus the nearest lots, 5 entries in total. This stops the list from filling up with meters on one block downtown, where neighbouring meters share one pay code anyway.
+**`nearby` list:** the nearest meter as one entry (with its pay code), plus the nearest lots, 5 entries in total. This stops the list from filling up with meters on one block downtown, where neighbouring meters share one pay code anyway. Only spots within 1 km are listed, so someone outside the city gets an empty list ("Not mapped yet") instead of lots 20 km away. A lot's distance is 0 when inside it, otherwise the distance to its nearest corner.
 
 ## 8. Attribution
 

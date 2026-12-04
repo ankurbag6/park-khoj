@@ -38,9 +38,9 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [x] `scripts/build-lots.mjs <city>`: import OSM parking lots for the city (Wikidata id from `cities.json`) into `src/data/<city>/lots.osm.geojson`, keeping outline, operator, lot number (`ref`) and `payment:*` tags. Vancouver (Dec 2026): 214 lots kept of 3,160 (59 with an operator, 20 with app tags, 42 with a lot number), 24 KB compressed. Spanish Banks Central and Third Beach are in, with no operator. If the city-boundary query fails on every server, the script falls back to the map box, which also picks up UBC and some lots just outside the city
 - [x] Both scripts can be rerun when the source data changes (sorted output, one feature per line, so Git diffs show only real changes)
 
-### 3. Matching logic and tests
-- [ ] `src/lib/lots.ts` + test: merge OSM lots, overrides and operator defaults by the order of trust above. Tests: override > OSM > operator, operator aliases, overrides with no OSM lot, unknown operators
-- [ ] `src/lib/match.ts` + test: location + accuracy → lot match, meter match (≤30 m) or none, plus the "pick your spot" list as decided above. Tests: inside a lot, near a meter, lot next to meters, unknown lot next to a meter (meter wins), far from everything, accuracy edges at 50 and 150 m
+### 3. Matching logic and tests — ✅ done
+- [x] `src/lib/lots.ts` + test: merge OSM lots, overrides and operator defaults by the order of trust above. Tests: override > OSM > operator, operator aliases, overrides with no OSM lot, unknown operators
+- [x] `src/lib/match.ts` + test: location + accuracy → lot match, meter match (≤30 m) or none, plus the "pick your spot" list as decided above (spots within 1 km only). Tests: inside a lot, near a meter, lot next to meters, unknown lot next to a meter (meter wins), far from everything, accuracy edges at 50 and 150 m
 
 ### 4. Data files
 - [ ] `providers.json`: app name, web checkout link, app link, App Store / Google Play links

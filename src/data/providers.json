@@ -1,10 +1,10 @@
 [
-  { "id": "paybyphone", "name": "PayByPhone", "domain": "paybyphone.com", "webUrl": "https://www.paybyphone.com/", "osmKey": "paybyphone" },
-  { "id": "hotspot", "name": "HotSpot", "domain": "hotspotparking.com", "webUrl": "https://www.hotspotparking.com/" },
-  { "id": "honk", "name": "Honk", "domain": "honkmobile.com", "webUrl": "https://www.honkmobile.com/", "osmKey": "honkmobile" },
-  { "id": "parkmobile", "name": "ParkMobile", "domain": "parkmobile.io", "webUrl": "https://parkmobile.io/", "osmKey": "parkmobile" },
-  { "id": "zipby", "name": "ZipBy", "domain": "zipby.app", "webUrl": "https://zipby.app/", "osmKey": "zipby" },
-  { "id": "hangtag", "name": "hangTag", "domain": "hangtag.io", "webUrl": "https://hangtag.io/", "osmKey": "hangtag" },
-  { "id": "indigo-neo", "name": "Indigo Neo", "domain": "indigoneo.ca", "webUrl": "https://indigoneo.ca/" },
-  { "id": "parkedin", "name": "ParkedIn", "domain": "parkedin.com", "webUrl": "https://www.parkedin.com/" }
+  { "id": "paybyphone", "name": "PayByPhone", "domain": "paybyphone.com", "webUrl": "https://www.paybyphone.com/", "ios": "https://apps.apple.com/ca/app/id448474183", "android": "https://play.google.com/store/apps/details?id=com.paybyphone", "osmKey": "paybyphone" },
+  { "id": "hotspot", "name": "HotSpot", "domain": "hotspotparking.com", "webUrl": "https://www.hotspotparking.com/", "ios": "https://apps.apple.com/ca/app/id723185236", "android": "https://play.google.com/store/apps/details?id=com.hotspot.hotspotmobile" },
+  { "id": "honk", "name": "Honk", "domain": "honkmobile.com", "webUrl": "https://www.honkmobile.com/", "ios": "https://apps.apple.com/ca/app/id816255029", "android": "https://play.google.com/store/apps/details?id=com.honkmobile", "osmKey": "honkmobile" },
+  { "id": "parkmobile", "name": "ParkMobile", "domain": "parkmobile.io", "webUrl": "https://parkmobile.io/", "ios": "https://apps.apple.com/ca/app/id365399299", "android": "https://play.google.com/store/apps/details?id=net.sharewire.parkmobilev2", "osmKey": "parkmobile" },
+  { "id": "zipby", "name": "ZipBy", "domain": "zipby.app", "webUrl": "https://zipby.app/", "ios": "https://apps.apple.com/ca/app/id972512157", "osmKey": "zipby" },
+  { "id": "hangtag", "name": "hangTag", "domain": "hangtag.io", "webUrl": "https://hangtag.io/", "ios": "https://apps.apple.com/ca/app/id1267271732", "android": "https://play.google.com/store/apps/details?id=io.hangtag.prod", "osmKey": "hangtag" },
+  { "id": "indigo-neo", "name": "Indigo Neo", "domain": "indigoneo.ca", "webUrl": "https://indigoneo.ca/", "ios": "https://apps.apple.com/ca/app/id1295670493", "android": "https://play.google.com/store/apps/details?id=com.parkindigo.ca" },
+  { "id": "parkedin", "name": "ParkedIn", "domain": "parkedin.com", "webUrl": "https://www.parkedin.com/", "ios": "https://apps.apple.com/ca/app/id1513650273", "android": "https://play.google.com/store/apps/details?id=com.preciseparklink.parkedin" }
 ]

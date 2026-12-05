@@ -46,7 +46,7 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [x] `providers.json` + test: 8 apps with name, domain (each checked to load) and home page; `osmKey` for the 5 apps tagged in OSM. App Store / Google Play links, app links and zone checkout links still to add
 - [x] `operators.json` + test: City of Vancouver, EasyPark, Impark, Indigo, Platinum Parking, UBC Parking. Defaults taken from OSM tags where possible; Indigo, Platinum and UBC are guesses or unknown
 - [x] `vancouver/lots-overrides.json` + test: 3 starter lots (Spanish Banks Central, Third Beach in Stanley Park, Queen Elizabeth Park), linked to their OSM lots, drafted from public info as PayByPhone, `verified: false`. No zone codes or date checked yet: each has a note saying what to check on the sign
-- [ ] Store links (App Store / Google Play) for each provider, before step 5's buttons
+- [x] Store links (App Store / Google Play) for each provider, each checked to open the right app (Dec 2026). ZipBy has no Google Play link yet: its listing couldn't be found
 - [ ] More hand-checked lots over time, starting with EasyPark park and beach lots
 
 ### 5. Screens — ✅ done (report link waits for the Google Form)

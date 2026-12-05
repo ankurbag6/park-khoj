@@ -58,7 +58,8 @@ Built from the [V1 PRD](https://docs.google.com/document/d/1naXbPwoxbrUsCUWq51Ra
 - [x] Checked by the owner in Chrome with DevTools location overrides (Dec 2026). Code lives in `src/components/Finder/`
 
 ### 6. Launch
-- [ ] Deploy to Vercel, enable Web Analytics
+- [x] Deploy to Vercel (Dec 2026). The repo had to be converted from SHA-256 to SHA-1 git hashes first: Vercel can't clone SHA-256 repos
+- [x] Enable Web Analytics in the Vercel project and see the first page view (Dec 2026: page views showing for `/`)
 - [ ] Test on a real phone over https at real Vancouver spots
 - [ ] Page open to answer under 5 seconds on mobile
 
